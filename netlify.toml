@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+  functions = "netlify/functions"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Scheduled function: sf-sync runs every 10 minutes
+[[scheduled.functions]]
+  name = "sf-sync"
+  cron = "*/10 * * * *"
